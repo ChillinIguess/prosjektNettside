@@ -5,15 +5,15 @@ const container = document.getElementById("produktContainer");
 const kurvPopup = document.getElementById("kurvPopup");
 const kurvKnapp = document.getElementById("kurvKnapp");
 const lukkKurv = document.getElementById("lukkKurv");
-const fjern = document.getElementsById("fjern");
+const fjern = document.getElementById("fjern");
 
 function oppdaterAntall() {
     document.getElementById("antallKurv").textContent =
-    handlekurv.length;
+        handlekurv.length;
 }
 
-for (let produkt of produkter){
-    container.innerHTML +=`
+for (let produkt of produkter) {
+    container.innerHTML += `
     <div class="produktkort">
     <img src= "${produkt.bilde}" alt="${produkt.navn}">
     <h2>${produkt.navn}</h2>
@@ -26,78 +26,96 @@ for (let produkt of produkter){
  
    </div>
     `;
-}; 
+};
 
 let handlekurv = [];
 
 let total = 0;
 
-document.querySelectorAll(".kjopKnapp").forEach(knapp =>{
+
+document.querySelectorAll(".kjopKnapp").forEach(knapp => {
 
     knapp.addEventListener("click", () => {
 
         let id = Number(knapp.dataset.id);
-         let valgtProdukt = produkter.find(
-              
-            
-             produkt => produkt.id === id);
+        let valgtProdukt = produkter.find(
+
+
+            produkt => produkt.id === id);
         handlekurv.push(valgtProdukt);
-       
-        console.log("Du valgte:", valgtProdukt.navn+"!");
+
+        console.log("Du valgte:", valgtProdukt.navn + "!");
         console.log(valgtProdukt.pris);
-        
-           console.log("Produkt-id", valgtProdukt.id);
+
+        console.log("Produkt-id", valgtProdukt.id);
 
 
-        console.log("Knappen ble trykket"); 
+        console.log("Knappen ble trykket");
         oppdaterAntall();
         console.log(handlekurv);
-      
-        
-        
-    });
-    });
-    
-function visHandlekurv(){
-    
-    const liste = document.getElementById("kurvliste");
 
-   liste.innerHTML= "";
-    
-    if (handlekurv.length === 0){
-       liste.innerHTML="<p>Tomt</p>";
-     
-    }
-    else {
-    for (let objekt of handlekurv){
-        liste.innerHTML +=`
+
+
+    });
+});
+// function fjernknapp() {
+//     for (objekt in handlekurv) {
+//         fjern.addEventListener("click", (event) => {
+//             event.handlekurv.splice(0, 1);
+//         })
+//     } };
+
+
+    function visHandlekurv() {
+
+        const liste = document.getElementById("kurvliste");
+
+        liste.innerHTML = "";
+
+        if (handlekurv.length === 0) {
+            liste.innerHTML = "<p>Tomt</p>";
+
+        }
+        else {
+            for (let objekt of handlekurv) {
+                liste.innerHTML += `
         <p>
         ${objekt.navn}
         -
-        ${objekt.pris} kr </p>
-        `; 
-        total =  objekt.pris + total;
-        
-    
-     
-        
-    };
-liste.innerHTML +=`<p>Total sum: ${total} kr</p>`};
+        ${objekt.pris} kr 
 
-    
-  
-};
+        <button class="fjernKnapp" id="${fjern}">
+
+        Fjern
+        </button>
+        </p>
+        `;
+             
+                total = objekt.pris + total;
+
+
+
+
+            };
+            liste.innerHTML += `<p>Total sum: ${total} kr</p>`
+        };
+
+
+
+    };
+
+
 
 kurvPopup.addEventListener("click", (event) => {
-    if (event.target === kurvPopup){
+    if (event.target === kurvPopup) {
         kurvPopup.style.display = "none";
-        
+
         total = 0;
     }
 });
-function oppdaterAntall(){
+function oppdaterAntall() {
     document.getElementById("antallKurv").textContent =
-    handlekurv.length;
+        handlekurv.length;
 }
 kurvKnapp.addEventListener("click", () => {
 
@@ -105,7 +123,7 @@ kurvKnapp.addEventListener("click", () => {
 
 
     kurvPopup.style.display = "flex";
-   
+
 
 });
 lukkKurv.addEventListener("click", () => {
